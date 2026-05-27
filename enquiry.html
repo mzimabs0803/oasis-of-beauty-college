@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enquiry | Oasis of Beauty College</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <img src="images/logo.svg?v=2" alt="Oasis of Beauty logo" class="site-logo" onerror="this.onerror=null;this.src='images/logo.png'" />
+          <span class="brand-text">Oasis of Beauty</span>
+        </a>
+        <nav class="site-nav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="programs.html">Programs</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <a class="button button-solid" href="enquiry.html">Enquire Now</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="content-card card">
+          <div class="section-header">
+            <span class="eyebrow">Enquiry</span>
+            <h2>Ask admissions your question directly.</h2>
+          </div>
+          <p>Please complete this enquiry form if you want more information about our courses, intake dates, or campus visits. We will respond as soon as possible.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <article class="form-card card">
+          <form id="enquiryForm" class="site-form" action="https://formsubmit.co/oasisofbeautycollegeinfo@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Enquiry from Oasis Website" />
+            <input type="hidden" name="_next" value="enquiry.html?success=enquiry" />
+            <input type="hidden" name="_captcha" value="false" />
+            <div class="form-row">
+              <label for="enquiryName">Full Name</label>
+              <input id="enquiryName" name="name" type="text" required />
+            </div>
+            <div class="form-row">
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                <div style="flex:0 0 120px;">
+                  <label for="enquiryCountry">Country Code <span style="font-weight:600;color:#8e95a0">(required)</span></label>
+                  <input id="enquiryCountry" name="countryCode" type="text" placeholder="+263" required pattern="^\+\d{1,4}$" title="Country code, e.g. +263" style="width:100%;" />
+                </div>
+                <div style="flex:1 1 160px;">
+                  <label for="enquiryPhoneLocal">Phone Number <span style="font-weight:600;color:#8e95a0">(required)</span></label>
+                  <input id="enquiryPhoneLocal" name="phoneLocal" type="tel" placeholder="78xxxxxxx" required pattern="^\d{6,12}$" title="Local number without country code, digits only" style="width:100%;" />
+                </div>
+              </div>
+              <input type="hidden" id="enquiryPhoneCombined" name="phone" />
+            </div>
+            <div class="form-row">
+              <label for="enquiryEmail">Email Address <span style="font-weight:600;color:#8e95a0">(optional)</span></label>
+              <input id="enquiryEmail" name="email" type="email" placeholder="Optional" />
+            </div>
+            <div class="form-error" id="enquiryError"></div>
+            <div class="form-row">
+              <label for="enquiryQuestion">Your Question</label>
+              <textarea id="enquiryQuestion" name="question" rows="5" required></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="button button-primary">Send Enquiry</button>
+            </div>
+          </form>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const enquiryForm = document.getElementById('enquiryForm');
+    const enquiryPhone = document.getElementById('enquiryPhone');
+    const enquiryEmail = document.getElementById('enquiryEmail');
+    const enquiryError = document.getElementById('enquiryError');
+
+
+    function validateEmailIfProvided(event, emailInput, errorElement) {
+      const email = emailInput.value.trim();
+      if (email && !emailInput.checkValidity()) {
+        const msg = 'Please provide a valid email address or leave the field blank.';
+        errorElement.textContent = msg;
+        errorElement.classList.add('visible');
+        event.preventDefault();
+        return false;
+      }
+      return true;
+    }
+
+    function combineAndValidatePhone(event) {
+      const country = document.getElementById('enquiryCountry');
+      const local = document.getElementById('enquiryPhoneLocal');
+      const combined = document.getElementById('enquiryPhoneCombined');
+      const err = enquiryError;
+
+      if (!country.checkValidity()) {
+        err.textContent = country.title || 'Please enter a valid country code.';
+        err.classList.add('visible');
+        event.preventDefault();
+        return false;
+      }
+      if (!local.checkValidity()) {
+        err.textContent = local.title || 'Please enter a valid local phone number.';
+        err.classList.add('visible');
+        event.preventDefault();
+        return false;
+      }
+      combined.value = country.value.trim() + local.value.trim();
+      return true;
+    }
+
+    enquiryForm.addEventListener('submit', event => {
+      const phoneOk = combineAndValidatePhone(event);
+      if (!phoneOk) return;
+      validateEmailIfProvided(event, enquiryEmail, enquiryError);
+    });
+
+    [enquiryEmail, enquiryPhone].forEach(field => {
+      field.addEventListener('input', () => {
+        enquiryError.textContent = '';
+        enquiryError.classList.remove('visible');
+      });
+    });
+  </script>
+</body>
+</html>

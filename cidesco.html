@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply for CIDESCO | Oasis of Beauty College</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <img src="images/logo.svg?v=2" alt="Oasis of Beauty logo" class="site-logo" onerror="this.onerror=null;this.src='images/logo.png'" />
+          <span class="brand-text">Oasis of Beauty</span>
+        </a>
+        <nav class="site-nav">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="programs.html">Programs</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <a class="button button-solid" href="enquiry.html">Enquire Now</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="content-card card">
+          <div class="section-header">
+            <span class="eyebrow">CIDESCO Application</span>
+            <h2>Apply for the CIDESCO program today.</h2>
+          </div>
+          <p>Complete this form to register your interest in one of our CIDESCO diploma or certificate courses. Our admissions team will contact you with the next intake details and arrival instruction.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <article class="form-card card">
+          <form id="cidescoForm" class="site-form" action="https://formsubmit.co/oasisofbeautycollegeinfo@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="CIDESCO Application from Oasis Website" />
+            <input type="hidden" name="_next" value="cidesco.html?success=application" />
+            <input type="hidden" name="_captcha" value="false" />
+
+            <div class="form-row">
+              <label for="cidescoName">Full Name</label>
+              <input id="cidescoName" name="name" type="text" required />
+            </div>
+
+            <div class="form-row">
+              <label for="cidescoEmail">Email Address</label>
+              <input id="cidescoEmail" name="email" type="email" placeholder="Optional unless phone is blank" />
+            </div>
+
+            <div class="form-row">
+              <label for="cidescoPhone">Phone Number</label>
+              <input id="cidescoPhone" name="phone" type="tel" placeholder="Optional unless email is blank" />
+            </div>
+
+            <div class="form-row">
+              <label for="cidescoCourse">CIDESCO Course</label>
+              <select id="cidescoCourse" name="course" required>
+                <option value="">Select a CIDESCO course</option>
+                <option>CIDESCO Professional Diploma</option>
+                <option>CIDESCO Professional Nail Services Diploma</option>
+                <option>CIDESCO Aromatherapy Diploma</option>
+                <option>CIDESCO Diploma in Body Therapy</option>
+                <option>CIDESCO Certificate in Manual Facials</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="cidescoIntake">Preferred Intake</label>
+              <select id="cidescoIntake" name="intake" required>
+                <option value="">Select an intake</option>
+                <option>June/July 2026</option>
+                <option>January 2027</option>
+                <option>June/July 2027</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="cidescoExperience">Prior Experience</label>
+              <textarea id="cidescoExperience" name="experience" rows="4" placeholder="Share any beauty, spa or customer service experience"></textarea>
+            </div>
+
+            <div class="form-row">
+              <label for="cidescoNotes">Additional Notes</label>
+              <textarea id="cidescoNotes" name="notes" rows="4" placeholder="Tell us what motivates you or any special requirements"></textarea>
+            </div>
+
+            <div class="form-error" id="cidescoError"></div>
+            <div class="form-actions">
+              <button type="submit" class="button button-primary">Submit CIDESCO Application</button>
+            </div>
+          </form>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const cidescoForm = document.getElementById('cidescoForm');
+    const cidescoEmail = document.getElementById('cidescoEmail');
+    const cidescoPhone = document.getElementById('cidescoPhone');
+    const cidescoError = document.getElementById('cidescoError');
+
+    function requireEmailOrPhone(emailInput, phoneInput) {
+      const hasEmail = emailInput.value.trim() !== '';
+      const hasPhone = phoneInput.value.trim() !== '';
+      if (!hasEmail && !hasPhone) {
+        return false;
+      }
+      if (hasEmail && !emailInput.checkValidity()) {
+        return false;
+      }
+      return true;
+    }
+
+    function validateForm(event, emailInput, phoneInput, errorElement) {
+      const errorMessage = !requireEmailOrPhone(emailInput, phoneInput)
+        ? 'Please provide either a valid email address or a phone number.'
+        : '';
+
+      errorElement.textContent = errorMessage;
+      errorElement.classList.toggle('visible', Boolean(errorMessage));
+
+      if (errorMessage) {
+        event.preventDefault();
+      }
+    }
+
+    cidescoForm.addEventListener('submit', event => {
+      validateForm(event, cidescoEmail, cidescoPhone, cidescoError);
+    });
+
+    [cidescoEmail, cidescoPhone].forEach(field => {
+      field.addEventListener('input', () => {
+        cidescoError.textContent = '';
+        cidescoError.classList.remove('visible');
+      });
+    });
+  </script>
+</body>
+</html>
